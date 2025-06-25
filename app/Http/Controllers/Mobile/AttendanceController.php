@@ -48,7 +48,7 @@ class AttendanceController extends Controller
 
     public function store(Request $request){
 
-        Configuration::instance('cloudinary://829686817882984:rKs9-GIUkoJNmOmlnOXSle5qT4c@davkbdap6');
+        Configuration::instance('cloudinary://515335584928253:AW6PBAeLqKGkJlcWhFimzKQXTSI@davkbdap6');
 
         $upload = new UploadApi();
 
