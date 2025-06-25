@@ -48,24 +48,25 @@ class AttendanceController extends Controller
 
     public function store(Request $request){
 
-        Configuration::instance('cloudinary://515335584928253:AW6PBAeLqKGkJlcWhFimzKQXTSI@davkbdap6');
+        // Configuration::instance('cloudinary://829686817882984:AW6PBAeLqKGkJlcWhFimzKQXTSI@davkbdap6');
 
-        $upload = new UploadApi();
+        // $upload = new UploadApi();
 
-        $file = $request->file('image');
+        // $file = $request->file('image');
 
-        $image = $upload->upload($file->getRealPath(),[
-            'folder' => 'ddi-app/attendance',
-            'resource_type' => 'auto'
-        ]);
+        // $image = $upload->upload($file->getRealPath(),[
+        //     'folder' => 'ddi-app/attendance',
+        //     'resource_type' => 'auto'
+        // ]);
 
         $attendance = Attendance::create([
             'schedule_id' => $request->schedule_id,
             'location' => $request->location,
-            'image' => $image['url'],
+            // 'image' => $image['url'],
+            'image' => $request->image_url, // simpan URL dari Cloudinary
             'lesson' => $request->lesson ?? ''
         ]);
-    
+
 
         return response()->json($attendance);
 
